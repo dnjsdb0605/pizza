@@ -1,0 +1,6 @@
+{
+  "name": "분수 피자 가게",
+  "description": "초등학교 3~4학년을 위한 터치 기반 분수 학습 게임. 손님의 주문에 맞춰 피자를 나누고 담아 내며 단위분수, 진분수, 크기가 같은 분수, 분수의 덧셈을 배웁니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

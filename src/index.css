@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jua", "Noto Sans KR", sans-serif;
+  --font-sans: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.awning-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #E53E3E 0px,
+    #E53E3E 44px,
+    #FFFFFF 44px,
+    #FFFFFF 88px
+  );
+}
+
+@keyframes coin-drop-stack {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-coin-drop {
+  opacity: 0;
+  animation: coin-drop-stack 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes happy-pop {
+  0% {
+    transform: scale(0.88) rotate(-3deg);
+  }
+  45% {
+    transform: scale(1.06) rotate(3deg);
+  }
+  75% {
+    transform: scale(0.99) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-happy-pop {
+  animation: happy-pop 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkle-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-sparkle-float {
+  animation: sparkle-float 1.6s ease-in-out infinite;
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-coin-drop,
+  .animate-happy-pop,
+  .animate-sparkle-float,
+  .animate-modal-enter {
+    animation: none;
+    opacity: 1;
+  }
+}
